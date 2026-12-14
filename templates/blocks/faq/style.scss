@@ -26,7 +26,7 @@ FAQ (FULL PAGE) COMPONENT
         margin: 1.25rem auto 0 auto;
     }
 
-    .faq-tools{
+    .faq-body{
         margin-top: 2.5rem;
 
         .tools-search{
@@ -56,6 +56,12 @@ FAQ (FULL PAGE) COMPONENT
                 }
             }
         }
+    }
+
+    // Titre et compteurs réservés à la colonne desktop
+    .aside-title,
+    .categories-list .el-count{
+        display: none;
     }
 
     .categories-list{
@@ -173,6 +179,110 @@ SMALL SCREENS
 }
 
 /* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min) {
+    .cbo-faq{
+        .body--aside{
+            margin-top: 4.375rem;
+
+            .tools-search{
+                margin-left: 17.5rem;
+            }
+            .faq-content{
+                display: flex;
+                align-items: flex-start;
+                gap: 3.75rem;
+
+                 .faq-aside{
+                    flex: 0 0 13.75rem;
+                    position: sticky;
+                    top: 7.5rem;
+
+                     .aside-title{
+                        display: block;
+                        margin: 0 0 1rem 0;
+                    }
+                    .categories-list{
+                        flex-direction: column;
+                        flex-wrap: nowrap;
+                        align-items: stretch;
+                        justify-content: flex-start;
+                        gap: 0;
+                        margin: 0;
+                        padding: 0;
+                        border-top: 2px solid $coloryellow;
+
+                        .list-el{
+                            display: flex;
+                            align-items: baseline;
+                            gap: 0.75rem;
+                            width: 100%;
+                            height: auto;
+                            padding: 0.875rem 0;
+                            border-bottom: 1px solid rgba($colorblue, .15);
+                            border-radius: 0;
+                            background: none;
+                            box-shadow: none;
+                            font-weight: normal;
+                            text-align: left;
+                            color: $colorbluedark;
+                            transition: color .25s;
+
+                            &:before{
+                                content: '';
+                                flex: 0 0 0.4375rem;
+                                align-self: center;
+                                width: 0.4375rem;
+                                height: 0.4375rem;
+                                background: $coloryellow;
+                                transform: rotate(45deg) scale(0);
+                                transition: transform .3s $easeinout;
+                            }
+                            .el-name{
+                                flex: 1 1 auto;
+                            }
+                            .el-count{
+                                display: block;
+                                font-variant-numeric: tabular-nums;
+                                color: rgba($colorblue, .6);
+                            }
+
+                            &:hover{
+                                box-shadow: none;
+                                color: $colorblue;
+
+                                &:before{
+                                    transform: rotate(45deg) scale(.6);
+                                }
+                            }
+                            &.el--active{
+                                background: none;
+                                box-shadow: none;
+                                font-weight: bold;
+                                color: $colorblue;
+
+                                &:before{
+                                    transform: rotate(45deg) scale(1);
+                                }
+                                .el-count{
+                                    color: $colorblue;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
+            .faq-results{
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+        }
+    }
+}
+
+/* -------------------------------
 LARGE SCREENS
 ------------------------------- */
 @media (min-width: $screen-lg-min) {
@@ -182,9 +292,7 @@ LARGE SCREENS
             height: 8.125rem;
             top: -5rem;
         }
-        .faq-tools{
-            margin-top: 3.125rem;
-        }
+       
         .faq-groups{
             margin-top: 2.5rem;
         }

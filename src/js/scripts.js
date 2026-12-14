@@ -585,10 +585,14 @@ $(window).on( 'scroll', function(){
 						});
 
 						empty.hidden = total !== 0;
-						if (!state.query && state.cat === 'all') {
-							status.textContent = '';
-						} else {
-							status.textContent = total === 0 ? 'No result' : total + (total > 1 ? ' questions' : ' question');
+
+						// Ligne d'état optionnelle (nombre de résultats)
+						if (status) {
+							if (!state.query && state.cat === 'all') {
+								status.textContent = '';
+							} else {
+								status.textContent = total === 0 ? 'No result' : total + (total > 1 ? ' questions' : ' question');
+							}
 						}
 					}
 

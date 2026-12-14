@@ -66,48 +66,65 @@ $groups	= array_filter($groups, function($group) {
 			<?php endif; ?>
 		</div>
 
-		<div class="faq-tools">
+		<div class="faq-body<?php echo count($groups) > 1 ? ' body--aside' : ''; ?>">
 			<div class="tools-search">
 				<i class="search-icon icon icon--search" aria-hidden="true"></i>
-				<input class="search-input" id="<?php echo esc_attr($uid); ?>-search" type="search" placeholder="Search a question…" autocomplete="off" data-faq-search>
+				<input class="search-input" id="<?php echo esc_attr($uid); ?>-search" type="search" placeholder="Search a question…" aria-label="Search a question" autocomplete="off" data-faq-search>
 			</div>
 
-			<?php if( count($groups) > 1 ): ?>
-				<div class="categories-list" role="group" aria-label="Filter by category">
-					<button class="list-el el--active" type="button" aria-pressed="true" data-faq-chip="all">All</button>
-					<?php foreach ( $groups as $group ) : ?>
-						<button class="list-el chip" type="button" aria-pressed="false" data-faq-chip="<?php echo esc_attr($group['slug']); ?>">
-							<?php echo esc_html($group['name']); ?>
-						</button>
-					<?php endforeach; ?>
+			<div class="faq-content">
+				<?php
+					if( count($groups) > 1 ):
+					$total	= array_sum(array_map(function($group) { return count($group['items']); }, $groups));
+				?>
+					<div class="faq-aside">
+						<p class="aside-title cbo-title-3" aria-hidden="true">
+							Categories
+						</p>
+
+						<div class="categories-list" role="group" aria-label="Filter by category">
+							<button class="list-el el--active" type="button" aria-pressed="true" data-faq-chip="all">
+								<span class="el-name">All</span>
+								<span class="el-count"><?php echo (int) $total; ?></span>
+							</button>
+							<?php foreach ( $groups as $group ) : ?>
+								<button class="list-el" type="button" aria-pressed="false" data-faq-chip="<?php echo esc_attr($group['slug']); ?>">
+									<span class="el-name"><?php echo esc_html($group['name']); ?></span>
+									<span class="el-count"><?php echo (int) count($group['items']); ?></span>
+								</button>
+							<?php endforeach; ?>
+						</div>
+					</div>
+				<?php endif; ?>
+
+				<div class="faq-results">
+					<div class="faq-groups">
+						<?php
+							foreach ( $groups as $group ) :
+							$items	= array();
+							foreach ( $group['items'] as $faq ) :
+								$items[] = array(
+									'question'	=> esc_html(get_the_title($faq)),
+									'answer'	=> wpautop($faq->post_content),
+								);
+							endforeach;
+						?>
+							<div class="faq-group" data-faq-group="<?php echo esc_attr($group['slug']); ?>">
+								<h3 class="group-title cbo-title-3">
+									<span><?php echo esc_html($group['name']); ?></span>
+								</h3>
+
+								<?php get_template_part('templates/parts/accordion/template', null, array('items' => $items, 'animate' => false)); ?>
+							</div>
+						<?php endforeach; ?>
+					</div>
+
+					<div class="faq-empty" data-faq-empty hidden>
+						<p class="empty-title cbo-title-3">No question matches your search</p>
+						<p class="empty-text">Try another word, or ask us directly.</p>
+					</div>
 				</div>
-			<?php endif; ?>
-		</div>
-
-		<div class="faq-groups">
-			<?php
-				foreach ( $groups as $group ) :
-				$items	= array();
-				foreach ( $group['items'] as $faq ) :
-					$items[] = array(
-						'question'	=> esc_html(get_the_title($faq)),
-						'answer'	=> wpautop($faq->post_content),
-					);
-				endforeach;
-			?>
-				<div class="faq-group" data-faq-group="<?php echo esc_attr($group['slug']); ?>">
-					<h3 class="group-title cbo-title-3">
-						<span><?php echo esc_html($group['name']); ?></span>
-					</h3>
-
-					<?php get_template_part('templates/parts/accordion/template', null, array('items' => $items, 'animate' => false)); ?>
-				</div>
-			<?php endforeach; ?>
-		</div>
-
-		<div class="faq-empty" data-faq-empty hidden>
-			<p class="empty-title cbo-title-3">No question matches your search</p>
-			<p class="empty-text">Try another word, or ask us directly.</p>
+			</div>
 		</div>
 
 		<?php if( ! empty($contact['url']) ):
