@@ -9,10 +9,10 @@ FAQ (FULL PAGE) COMPONENT
     &:before{
         content: '';
         position: absolute;
-        top: -40px;
-        right: 0px;
-        width: 59px;
-        height: 70px;
+        top: -2.5rem;
+        right: 0rem;
+        width: 3.6875rem;
+        height: 4.375rem;
         background: url("../../../library/img/apple.svg") no-repeat center;
         background-size: contain;
         pointer-events: none;
@@ -22,12 +22,12 @@ FAQ (FULL PAGE) COMPONENT
         display: none !important;
     }
     .faq-intro{
-        max-width: 640px;
-        margin: 20px auto 0 auto;
+        max-width: 40rem;
+        margin: 1.25rem auto 0 auto;
     }
 
     .faq-tools{
-        margin-top: 40px;
+        margin-top: 2.5rem;
 
         .tools-search{
             position: relative;
@@ -35,15 +35,15 @@ FAQ (FULL PAGE) COMPONENT
             .search-icon{
                 position: absolute;
                 top: 50%;
-                left: 20px;
-                margin-top: -10px;
+                left: 1.25rem;
+                margin-top: -0.625rem;
                 pointer-events: none;
             }
             .search-input{
                 width: 100%;
-                height: 60px;
-                padding: 0 20px 0 52px;
-                border: 0.0625rem solid transparent;
+                height: 3.75rem;
+                padding: 0 1.25rem 0 3.25rem;
+                border: 1px solid transparent;
                 transition: border-color .2s, box-shadow .2s;
 
                 &::placeholder{
@@ -52,7 +52,7 @@ FAQ (FULL PAGE) COMPONENT
                 &:focus{
                     outline: none;
                     border-color: $colorbluedark;
-                    box-shadow: 0 0 0 0.0625rem $colorbluedark;
+                    box-shadow: 0 0 0 1px $colorbluedark;
                 }
             }
         }
@@ -60,9 +60,9 @@ FAQ (FULL PAGE) COMPONENT
 
     .categories-list{
         display: flex;
-        gap: 8px;
-        margin: 20px -20px 0 -20px;
-        padding: 2px 20px;
+        gap: 0.5rem;
+        margin: 1.25rem -1.25rem 0 -1.25rem;
+        padding: 0.125rem 1.25rem;
         overflow-x: auto;
         scrollbar-width: none;
 
@@ -72,78 +72,78 @@ FAQ (FULL PAGE) COMPONENT
 
          .list-el{
             flex: 0 0 auto;
-            height: 40px;
-            padding: 0 18px;
+            height: 2.5rem;
+            padding: 0 1.125rem;
             border: 0;
-            border-radius: 1584px;
+            border-radius: 99rem;
             background: transparent;
-            box-shadow: 0 0 0 0.0625rem rgba($colorblue, .35) inset;
+            box-shadow: 0 0 0 1px rgba($colorblue, .35) inset;
             font-family: $fontprimary;
-            font-size: 16px;
+            font-size: 1rem;
             font-weight: bold;
             color: $colorblue;
             cursor: pointer;
             transition: background .25s, color .25s, box-shadow .25s;
 
             &:hover{
-                box-shadow: 0 0 0 0.0625rem $colorblue inset;
+                box-shadow: 0 0 0 1px $colorblue inset;
             }
             &:focus-visible{
-                outline: 0.125rem solid $colorblue;
-                outline-offset: 0.125rem;
+                outline: 2px solid $colorblue;
+                outline-offset: 2px;
             }
             &.el--active{
                 background: $colorblue;
-                box-shadow: 0 0 0 0.0625rem $colorblue inset;
+                box-shadow: 0 0 0 1px $colorblue inset;
                 color: $coloryellow;
             }
         }
     }
 
     .faq-groups{
-        margin-top: 30px;
+        margin-top: 1.875rem;
 
         .faq-group + .faq-group{
-            margin-top: 60px;
+            margin-top: 3.75rem;
         }
         .group-title{
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 1.25rem;
             color: $colorblue;
 
             &:after{
                 content: '';
                 flex: 1 1 auto;
-                height: 0.125rem;
+                height: 2px;
                 background: $coloryellow;
             }
         }
 
         .accordion-list{
-            margin-top: 8px;
+            margin-top: 0.5rem;
         }
     }
 
     .faq-empty{
-        padding-top: 20px;
+        padding-top: 1.25rem;
         text-align: center;
 
         .empty-title{
             color: $colorblue;
         }
         .empty-text{
-            margin: 12px 0 0 0;
+            margin: 0.75rem 0 0 0;
             color: $colorbluedark;
         }
     }
     .faq-foot{
-        margin-top: 70px;
+        margin-top: 4.375rem;
         text-align: center;
 
         .foot-text{
-            margin: 0 0 20px 0;
-            font-size: 18px;
+            margin: 0 0 1.25rem 0;
+            font-size: 1.125rem;
             font-weight: bold;
             color: $colorblue;
         }
@@ -155,9 +155,9 @@ SMALL SCREENS
 @media (min-width: $screen-sm-min) {
     .cbo-faq{
         &:before{
-            width: 83px;
-            height: 100px;
-            top: -60px;
+            width: 5.1875rem;
+            height: 6.25rem;
+            top: -3.75rem;
         }
         .faq-head{
             text-align: center;
@@ -165,8 +165,8 @@ SMALL SCREENS
         .categories-list{
             flex-wrap: wrap;
             justify-content: center;
-            margin: 20px 0 0 0;
-            padding: 2px 0;
+            margin: 1.25rem 0 0 0;
+            padding: 0.125rem 0;
             overflow: visible;
         }
     }
@@ -178,15 +178,15 @@ LARGE SCREENS
 @media (min-width: $screen-lg-min) {
     .cbo-faq{
         &:before{
-            width: 130px;
-            height: 130px;
-            top: -80px;
+            width: 8.125rem;
+            height: 8.125rem;
+            top: -5rem;
         }
         .faq-tools{
-            margin-top: 50px;
+            margin-top: 3.125rem;
         }
         .faq-groups{
-            margin-top: 40px;
+            margin-top: 2.5rem;
         }
     }
 }
