@@ -492,9 +492,133 @@ $(window).on( 'scroll', function(){
 			//////////////// ACCORDION ////////////////
 			$('.accordion-list .list-el').on('click', function () {
 				var $this = $(this);
-				$this.siblings().removeClass('el--open');
-				$this.toggleClass('el--open');
+				var open = !$this.hasClass('el--open');
+				$this.siblings().removeClass('el--open').find('.el-title').attr('aria-expanded', 'false');
+				$this.toggleClass('el--open', open);
+				$this.find('.el-title').attr('aria-expanded', open ? 'true' : 'false');
 			});
+
+			// Ouverture au clavier (Entrée / Espace) sur le titre de la question
+			$('.accordion-list .el-title').on('keydown', function (e) {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					$(this).trigger('click');
+				}
+			});
+
+
+			//////////////// FAQ (page complète) ////////////////
+			(function() {
+				var roots = document.querySelectorAll('[data-faq]');
+				if (!roots.length) return;
+
+				// Minuscules sans accents, caractère par caractère (garde l'alignement pour le surlignage)
+				function normChar(c) {
+					return c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+				}
+				function normalize(str) {
+					return Array.prototype.map.call(str, normChar).join('');
+				}
+
+				// Réécrit la question en entourant la 1re occurrence du terme d'un <mark>
+				function highlight(el, text, query) {
+					el.textContent = '';
+					if (!query) { el.textContent = text; return; }
+
+					var map = [], norm = '';
+					Array.prototype.forEach.call(text, function(c, i) {
+						var n = normChar(c);
+						for (var k = 0; k < n.length; k++) map.push(i);
+						norm += n;
+					});
+
+					var at = norm.indexOf(query);
+					if (at === -1) { el.textContent = text; return; }
+
+					var start = map[at];
+					var end = map[at + query.length - 1] + 1;
+					var mark = document.createElement('mark');
+					mark.textContent = text.slice(start, end);
+					el.appendChild(document.createTextNode(text.slice(0, start)));
+					el.appendChild(mark);
+					el.appendChild(document.createTextNode(text.slice(end)));
+				}
+
+				roots.forEach(function(root) {
+					var search = root.querySelector('[data-faq-search]');
+					var chips = root.querySelectorAll('[data-faq-chip]');
+					var groups = root.querySelectorAll('[data-faq-group]');
+					var status = root.querySelector('[data-faq-status]');
+					var empty = root.querySelector('[data-faq-empty]');
+					var state = { cat: 'all', query: '' };
+
+					var items = Array.prototype.map.call(root.querySelectorAll('[data-faq-item]'), function(el) {
+						var question = el.querySelector('[data-faq-question]');
+						var answer = el.querySelector('[data-faq-answer]');
+
+						// L'ouverture des questions est gérée par l'accordéon (part partagée)
+						return {
+							el: el,
+							question: question,
+							text: question.textContent.trim(),
+							haystack: normalize(question.textContent + ' ' + (answer ? answer.textContent : ''))
+						};
+					});
+
+					function apply() {
+						var total = 0;
+
+						groups.forEach(function(group) {
+							var inCat = state.cat === 'all' || group.getAttribute('data-faq-group') === state.cat;
+							var count = 0;
+
+							items.forEach(function(item) {
+								if (!group.contains(item.el)) return;
+								var visible = inCat && (!state.query || item.haystack.indexOf(state.query) !== -1);
+								item.el.hidden = !visible;
+								highlight(item.question, item.text, visible ? state.query : '');
+								if (visible) count++;
+							});
+
+							group.hidden = count === 0;
+							total += count;
+						});
+
+						empty.hidden = total !== 0;
+						if (!state.query && state.cat === 'all') {
+							status.textContent = '';
+						} else {
+							status.textContent = total === 0 ? 'No result' : total + (total > 1 ? ' questions' : ' question');
+						}
+					}
+
+					if (search) {
+						search.addEventListener('input', function() {
+							state.query = normalize(search.value.trim());
+							apply();
+						});
+						search.addEventListener('keydown', function(e) {
+							if (e.key === 'Escape') {
+								search.value = '';
+								state.query = '';
+								apply();
+							}
+						});
+					}
+
+					chips.forEach(function(chip) {
+						chip.addEventListener('click', function() {
+							state.cat = chip.getAttribute('data-faq-chip');
+							chips.forEach(function(other) {
+								var active = other === chip;
+								other.classList.toggle('el--active', active);
+								other.setAttribute('aria-pressed', active ? 'true' : 'false');
+							});
+							apply();
+						});
+					});
+				});
+			})();
 
 
 			/////////////////// SLIDER TESTIMONIALS ///////////////////

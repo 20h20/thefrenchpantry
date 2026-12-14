@@ -3,6 +3,7 @@
 		require_once( 'library/inc/custom-cleanup.php' );
 		require_once( 'library/inc/custom-admin.php' );
 		require_once( 'library/inc/custom-dashboard.php' );
+		require_once( 'library/inc/custom-post-types.php' );
 		require_once( 'library/inc/styles-import.php' );
 		require_once( 'library/inc/acf.php' );
 	}

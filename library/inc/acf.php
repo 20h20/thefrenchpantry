@@ -3,6 +3,7 @@
 	require get_template_directory() . '/templates/blocks/blocs/block.php';
 	require get_template_directory() . '/templates/blocks/blocspicture/block.php';
 	require get_template_directory() . '/templates/blocks/cta/block.php';
+	require get_template_directory() . '/templates/blocks/faq/block.php';
 	require get_template_directory() . '/templates/blocks/form/block.php';
 	require get_template_directory() . '/templates/blocks/gallery/block.php';
 	require get_template_directory() . '/templates/blocks/galleryslider/block.php';
@@ -21,6 +22,7 @@
 			'acf/blocs',
 			'acf/blocspicture',
 			'acf/cta',
+			'acf/faq',
 			'acf/form',
 			'acf/gallery',
 			'acf/galleryslider',

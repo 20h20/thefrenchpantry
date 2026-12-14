@@ -1,0 +1,192 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+FAQ (FULL PAGE) COMPONENT
+------------------------------- */
+.cbo-faq{
+    position: relative;
+
+    &:before{
+        content: '';
+        position: absolute;
+        top: -40px;
+        right: 0px;
+        width: 59px;
+        height: 70px;
+        background: url("../../../library/img/apple.svg") no-repeat center;
+        background-size: contain;
+        pointer-events: none;
+    }
+
+    [hidden]{
+        display: none !important;
+    }
+    .faq-intro{
+        max-width: 640px;
+        margin: 20px auto 0 auto;
+    }
+
+    .faq-tools{
+        margin-top: 40px;
+
+        .tools-search{
+            position: relative;
+
+            .search-icon{
+                position: absolute;
+                top: 50%;
+                left: 20px;
+                margin-top: -10px;
+                pointer-events: none;
+            }
+            .search-input{
+                width: 100%;
+                height: 60px;
+                padding: 0 20px 0 52px;
+                border: 0.0625rem solid transparent;
+                transition: border-color .2s, box-shadow .2s;
+
+                &::placeholder{
+                    color: rgba($colorblue, .5);
+                }
+                &:focus{
+                    outline: none;
+                    border-color: $colorbluedark;
+                    box-shadow: 0 0 0 0.0625rem $colorbluedark;
+                }
+            }
+        }
+    }
+
+    .categories-list{
+        display: flex;
+        gap: 8px;
+        margin: 20px -20px 0 -20px;
+        padding: 2px 20px;
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar{
+            display: none;
+        }
+
+         .list-el{
+            flex: 0 0 auto;
+            height: 40px;
+            padding: 0 18px;
+            border: 0;
+            border-radius: 1584px;
+            background: transparent;
+            box-shadow: 0 0 0 0.0625rem rgba($colorblue, .35) inset;
+            font-family: $fontprimary;
+            font-size: 16px;
+            font-weight: bold;
+            color: $colorblue;
+            cursor: pointer;
+            transition: background .25s, color .25s, box-shadow .25s;
+
+            &:hover{
+                box-shadow: 0 0 0 0.0625rem $colorblue inset;
+            }
+            &:focus-visible{
+                outline: 0.125rem solid $colorblue;
+                outline-offset: 0.125rem;
+            }
+            &.el--active{
+                background: $colorblue;
+                box-shadow: 0 0 0 0.0625rem $colorblue inset;
+                color: $coloryellow;
+            }
+        }
+    }
+
+    .faq-groups{
+        margin-top: 30px;
+
+        .faq-group + .faq-group{
+            margin-top: 60px;
+        }
+        .group-title{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: $colorblue;
+
+            &:after{
+                content: '';
+                flex: 1 1 auto;
+                height: 0.125rem;
+                background: $coloryellow;
+            }
+        }
+
+        .accordion-list{
+            margin-top: 8px;
+        }
+    }
+
+    .faq-empty{
+        padding-top: 20px;
+        text-align: center;
+
+        .empty-title{
+            color: $colorblue;
+        }
+        .empty-text{
+            margin: 12px 0 0 0;
+            color: $colorbluedark;
+        }
+    }
+    .faq-foot{
+        margin-top: 70px;
+        text-align: center;
+
+        .foot-text{
+            margin: 0 0 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: $colorblue;
+        }
+    }
+}
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+    .cbo-faq{
+        &:before{
+            width: 83px;
+            height: 100px;
+            top: -60px;
+        }
+        .faq-head{
+            text-align: center;
+        }
+        .categories-list{
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0 0 0;
+            padding: 2px 0;
+            overflow: visible;
+        }
+    }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+    .cbo-faq{
+        &:before{
+            width: 130px;
+            height: 130px;
+            top: -80px;
+        }
+        .faq-tools{
+            margin-top: 50px;
+        }
+        .faq-groups{
+            margin-top: 40px;
+        }
+    }
+}

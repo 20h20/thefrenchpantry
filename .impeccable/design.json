@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T00:00:00Z",
+  "title": "Design System: The French Pantry",
+  "extensions": {
+    "colorMeta": {
+      "pantry-navy": { "role": "primary", "displayName": "Pantry Navy", "canonical": "#003058", "tonalRamp": ["#001528", "#002240", "#003058", "#1f4c72", "#4a7396", "#7c9cb8", "#b4c7d8", "#e6edf3"] },
+      "butter-yellow": { "role": "secondary", "displayName": "Butter Yellow", "canonical": "#EDBE5A", "tonalRamp": ["#5c4310", "#8a6619", "#b98c2b", "#d9a842", "#EDBE5A", "#f3d08a", "#f8e3b8", "#fdf8ef"] },
+      "ink-navy": { "role": "neutral", "displayName": "Ink Navy", "canonical": "#182743", "tonalRamp": ["#0a1120", "#111c32", "#182743", "#34435f", "#5a677f", "#8590a3", "#b6bdc9", "#e5e8ed"] },
+      "cream-page": { "role": "neutral", "displayName": "Cream Page", "canonical": "rgba(237,190,90,.1) over #FFFFFF", "tonalRamp": ["#8a7a5c", "#a8977a", "#c4b69b", "#dccfb8", "#ece3d2", "#f6efe2", "#FDF8EF", "#fffdf9"] },
+      "linen": { "role": "neutral", "displayName": "Linen", "canonical": "#F4F1EA", "tonalRamp": ["#5f5a50", "#7e786c", "#9e978a", "#bdb7aa", "#d7d2c7", "#e8e4db", "#F4F1EA", "#fbfaf7"] },
+      "paper-white": { "role": "neutral", "displayName": "Paper White", "canonical": "#FFFFFF" },
+      "mist-grey": { "role": "neutral", "displayName": "Mist Grey", "canonical": "#D5D5D5" },
+      "error-red": { "role": "status", "displayName": "Error Red", "canonical": "#FF0000" },
+      "success-green": { "role": "status", "displayName": "Success Green", "canonical": "#2AD895" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page, hero and weekly menu titles. Uppercase Barbaro; 3.375rem, 7.5rem from 1024px." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles. Uppercase Barbaro; 2.625rem, 3.875rem from 1024px, 5rem from 1280px." },
+      "title": { "displayName": "Title", "purpose": "Card titles, menu course names. Uppercase Barbaro; 1.625rem, 1.875rem from 1024px." },
+      "lead": { "displayName": "Lead", "purpose": "Intro paragraphs; 1.5rem/1.875rem from 1024px." },
+      "body": { "displayName": "Body", "purpose": "All running text." },
+      "label": { "displayName": "Label", "purpose": "Buttons, prices, small uppercase captions." }
+    },
+    "shadows": [
+      { "name": "legacy-card", "value": "0 0.1875rem 0.375rem rgba(208,199,174,.3)", "purpose": "Legacy card shadow still present on some blocks; being retired (The Flat Paper Rule)." }
+    ],
+    "motion": [
+      { "name": "ease-reveal", "value": "cubic-bezier(0.215, 0.600, 0.270, 0.995)", "purpose": "Scroll reveal (.slide-up): translateY(50%) to 0 over 1s, opacity over .4s with .25s delay." },
+      { "name": "ease-panel", "value": "cubic-bezier(0.85, 0, 0.15, 1)", "purpose": "Mobile navigation panel slide (0.8s) and form field transitions." },
+      { "name": "state-change", "value": "all .4s", "purpose": "Button colour swaps and header scroll state." },
+      { "name": "stamp-spin", "value": "24s linear infinite", "purpose": "Weekly menu stamp rotation; disabled under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "480px" },
+      { "name": "sm", "value": "768px" },
+      { "name": "md", "value": "1024px" },
+      { "name": "lg", "value": "1280px" },
+      { "name": "xl", "value": "1680px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call to action: yellow pill that turns navy on hover.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Order this week's menu</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-width: 12.5rem; height: 3.75rem; padding: 0 1.5rem; border-radius: 99rem; background: #EDBE5A; color: #FFFFFF; font-family: 'Acumin Pro', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 1rem; text-decoration: none; transition: all .4s; } .ds-btn-primary:hover { background: #003058; } .ds-btn-primary:focus-visible { outline: 2px solid #003058; outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on navy or cream: yellow ring that fills on hover.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Private chef</a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; min-width: 12.5rem; height: 3.75rem; padding: 0 1.5rem; border-radius: 99rem; background: transparent; box-shadow: 0 0 0 1px #EDBE5A inset; color: #EDBE5A; font-family: 'Acumin Pro', Helvetica, Arial, sans-serif; font-weight: 700; text-decoration: none; transition: all .4s; } .ds-btn-outline:hover { background: #EDBE5A; color: #FFFFFF; } .ds-btn-outline:focus-visible { outline: 2px solid #003058; outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button Navy",
+      "kind": "button",
+      "refersTo": "button-outline-navy",
+      "description": "Outline action on light backgrounds (footer).",
+      "html": "<a class=\"ds-btn-outline-navy\" href=\"#\">Contact us</a>",
+      "css": ".ds-btn-outline-navy { display: inline-flex; align-items: center; justify-content: center; min-width: 12.5rem; height: 3.75rem; padding: 0 1.5rem; border-radius: 99rem; background: transparent; box-shadow: 0 0 0 1px #003058 inset; color: #003058; font-family: 'Acumin Pro', Helvetica, Arial, sans-serif; font-weight: 700; text-decoration: none; transition: all .4s; } .ds-btn-outline-navy:hover { background: #003058; color: #FFFFFF; } .ds-btn-outline-navy:focus-visible { outline: 2px solid #EDBE5A; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Contact form field: borderless white field, ink border on focus.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Your name\">",
+      "css": ".ds-input { width: 100%; height: 3.75rem; padding: 0 1rem; border: 1px solid transparent; border-radius: 5px; background: #FFFFFF; color: #003058; font-family: 'Acumin Pro', Helvetica, Arial, sans-serif; font-size: 1rem; transition: all .2s cubic-bezier(0.85, 0, 0.15, 1); } .ds-input::placeholder { color: rgba(0,48,88,.5); } .ds-input:focus, .ds-input:focus-visible { outline: none; border-color: #182743; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat white card on the cream page with a yellow Barbaro numeral.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-card-num\">1</span><h3 class=\"ds-card-title\">Choose your dishes</h3><p class=\"ds-card-text\">Pick from this week's short menu, built around the Vermont market.</p></div>",
+      "css": ".ds-card { max-width: 20rem; padding: 2.5rem 1.875rem; border-radius: 5px; background: #FFFFFF; color: #003058; font-family: 'Acumin Pro', Helvetica, Arial, sans-serif; } .ds-card-num { display: block; margin-bottom: 1.25rem; font-family: Barbaro, Georgia, serif; font-size: 3.125rem; line-height: 1; color: #EDBE5A; } .ds-card-title { margin: 0 0 .75rem; font-family: Barbaro, Georgia, serif; font-weight: 400; font-size: 1.625rem; line-height: 1; text-transform: uppercase; } .ds-card-text { margin: 0; font-size: 1rem; line-height: 1.5rem; }"
+    },
+    {
+      "name": "Burger Menu",
+      "kind": "nav",
+      "description": "Mobile menu toggle: yellow ring with yellow bars.",
+      "html": "<button class=\"ds-burger\" aria-label=\"Open menu\"><span></span><span></span><span></span></button>",
+      "css": ".ds-burger { position: relative; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 99rem; background: transparent; box-shadow: 0 0 0 1px #EDBE5A inset; cursor: pointer; transition: background .3s; } .ds-burger span { position: absolute; left: 50%; width: .875rem; height: .125rem; margin-left: -.4375rem; border-radius: 99rem; background: #EDBE5A; } .ds-burger span:nth-child(1) { top: .9375rem; } .ds-burger span:nth-child(2) { top: 1.25rem; } .ds-burger span:nth-child(3) { top: 1.5625rem; } .ds-burger:hover { background: rgba(237,190,90,.15); } .ds-burger:focus-visible { outline: 2px solid #003058; outline-offset: 3px; }"
+    },
+    {
+      "name": "Weekly Menu Stamp",
+      "kind": "custom",
+      "description": "Rotating 'Weekly menu' stamp from the weekly menu sheet.",
+      "html": "<div class=\"ds-stamp\"><svg viewBox=\"0 0 120 120\"><defs><path id=\"ds-stamp-path\" d=\"M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0\"/></defs><circle cx=\"60\" cy=\"60\" r=\"58\"/><circle cx=\"60\" cy=\"60\" r=\"39\"/><text><textPath href=\"#ds-stamp-path\">WEEKLY MENU · WEEKLY MENU · WEEKLY MENU · </textPath></text></svg><span></span></div>",
+      "css": ".ds-stamp { position: relative; width: 6.25rem; height: 6.25rem; border-radius: 50%; background: #FFFFFF; } .ds-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; animation: ds-spin 24s linear infinite; } .ds-stamp circle { fill: none; stroke: #003058; stroke-width: 1; vector-effect: non-scaling-stroke; } .ds-stamp text { font-family: 'Acumin Pro', Helvetica, Arial, sans-serif; font-size: 11px; letter-spacing: 1.2px; fill: #003058; } .ds-stamp span { position: absolute; top: 50%; left: 50%; width: .4375rem; height: .4375rem; margin: -.21875rem 0 0 -.21875rem; background: #EDBE5A; transform: rotate(45deg); } @keyframes ds-spin { to { transform: rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .ds-stamp svg { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Navy Ink on Cream",
+    "overview": "The site reads like a carefully set French menu: navy ink on a warm cream page, condensed uppercase Barbaro headings, and a single butter-yellow accent that marks what matters (a button, a rule, a numeral, a highlighted week). Personality comes from the hand-drawn vegetable illustrations (cabbage, turnip, lemon, onion, orange, leaf) that sit on the corners of sections and spill past their edges, never from effects.\n\nThe register is elegant and restrained. Surfaces are flat, layouts breathe with generous vertical rhythm, and each section makes one move. Motion is a single, calm reveal on scroll. Anything that would read as busy, glossy or \"techy\" is out of place: this is a chef's table, not an app.",
+    "keyCharacteristics": [
+      "Navy (#003058) carries text, headings and structure; yellow is an accent, never a field of text.",
+      "Barbaro, always uppercase, for every heading; Acumin Pro for everything you read.",
+      "Hand-drawn navy vegetable illustrations anchored on section corners, overlapping the edge.",
+      "Flat surfaces: white or linen sheets on a cream page, separated by tone, not by shadow.",
+      "Pill-shaped buttons; small radii everywhere else."
+    ],
+    "rules": [
+      { "name": "The Two Inks Rule", "body": "Navy and yellow are the only brand colours. New colours are not introduced for a section or a block; variety comes from tone (white, linen, cream) and illustration.", "section": "colors" },
+      { "name": "The Accent Rarity Rule", "body": "Yellow is used for marks, not for reading: never for running text on a light background (contrast is too low), only for buttons, rules, numerals, highlights and text on navy.", "section": "colors" },
+      { "name": "The Uppercase Barbaro Rule", "body": "Every heading is Barbaro in uppercase at weight 400; headings are never set in Acumin, and Barbaro is never used for body text.", "section": "typography" },
+      { "name": "The No Fake Italic Rule", "body": "Only Acumin regular and bold are loaded. Do not use italic or other weights: the browser would synthesise them.", "section": "typography" },
+      { "name": "The Flat Paper Rule", "body": "No shadows on surfaces, at rest or on hover. Separate layers with tone (white, linen, cream, navy) and with fine navy or yellow rules. Hover never lifts an element.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set every heading in uppercase Barbaro 400 and every paragraph in Acumin Pro.",
+      "Do keep navy (#003058) for text and structure and use butter yellow (#EDBE5A) only as an accent.",
+      "Do separate surfaces by tone (white, linen, cream, navy) and fine 1–2px rules.",
+      "Do anchor one hand-drawn vegetable illustration per section on a corner, overlapping the edge.",
+      "Do use the shared reveal (slide-up, 1s, cubic-bezier(0.215,0.6,0.27,0.995)) and respect prefers-reduced-motion for any looping animation."
+    ],
+    "donts": [
+      "Don't add shadows or hover lifts to cards and surfaces.",
+      "Don't introduce colours outside navy, yellow and the paper tones.",
+      "Don't set running text in yellow on a light background.",
+      "Don't use italic or weights other than Acumin regular/bold.",
+      "Don't stack effects (glows, gradients, glass); one quiet move per section."
+    ]
+  }
+}

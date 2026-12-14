@@ -2,8 +2,11 @@
 .DS_Store
 .claude
 
+
 # Claude Code (local)
 .claude/settings.local.json
+/PRODUCT.md
+/DESIGN.md
 
 # Logs
 *.log
