@@ -1,13 +1,8 @@
 @import "../../../src/scss/partials/variables";
 
 /* -------------------------------
-ORDER COMPONENT (bon de commande)
+ORDER COMPONENT
 ------------------------------- */
-.cbo-order-empty{
-    padding: 1.25rem;
-    text-align: center;
-}
-
 .cbo-order{
     .order-head{
         text-align: center;
@@ -32,10 +27,19 @@ ORDER COMPONENT (bon de commande)
         overflow: hidden;
     }
 
+
+
+
+
+
+
+
+
+    // Mobile : numéros reliés par des filets qui se partagent la largeur, libellé de l'étape en cours seulement
     .order-progress{
         display: flex;
         align-items: center;
-        gap: 1rem;
+        gap: 0.5rem;
         margin: 0 0 2rem 0;
         padding: 0;
         list-style: none;
@@ -46,25 +50,34 @@ ORDER COMPONENT (bon de commande)
         .progress-el{
             display: flex;
             align-items: center;
-            gap: 1rem;
+            flex: 0 0 auto;
+            gap: 0.5rem;
             margin: 0;
             padding: 0;
 
             &:before{
                 content: none;
             }
-            // Filet entre les deux étapes
-            & + .progress-el:before{
-                content: '';
-                display: block;
-                width: 2.5rem;
-                height: 0.0625rem;
-                background: rgba($colorblue, .25);
-                transition: background .3s;
+
+            & + .progress-el{
+                flex: 1 1 auto;
+
+                // Filet entre deux étapes : élément du flux, il ne peut pas chevaucher le libellé
+                &:before{
+                    content: '';
+                    position: static;
+                    display: block;
+                    flex: 1 1 auto;
+                    min-width: 0.75rem;
+                    height: 0.0625rem;
+                    background: rgba($colorblue, .25);
+                    transition: background .3s;
+                }
             }
         }
         .el-button{
             display: flex;
+            flex: 0 0 auto;
             align-items: center;
             gap: 0.625rem;
             min-height: 2.75rem;
@@ -74,28 +87,29 @@ ORDER COMPONENT (bon de commande)
             font-family: $fontprimary;
             font-size: 1rem;
             font-weight: bold;
+            white-space: nowrap;
             color: rgba($colorblue, .55);
             cursor: pointer;
             transition: color .3s;
 
-            &:focus-visible{
-                outline: 0.125rem solid $colorblue;
-                outline-offset: 0.25rem;
-                border-radius: $bordersmall;
-            }
             &[disabled]{
                 cursor: default;
             }
+            .el-num{
+                display: flex;
+                flex: 0 0 2rem;
+                align-items: center;
+                justify-content: center;
+                width: 2rem;
+                height: 2rem;
+                border-radius: 99rem;
+                box-shadow: 0 0 0 0.0625rem rgba($colorblue, .4) inset;
+                transition: background .3s, box-shadow .3s, color .3s;
+            }
         }
-        .el-num{
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 2rem;
-            height: 2rem;
-            border-radius: 99rem;
-            box-shadow: 0 0 0 0.0625rem rgba($colorblue, .4) inset;
-            transition: background .3s, box-shadow .3s, color .3s;
+        // Libellés des autres étapes masqués (le bouton porte un aria-label complet pour les lecteurs d'écran)
+        .progress-el:not(.el--current) .el-label{
+            display: none;
         }
         .el--current,
         .el--done{
@@ -133,33 +147,55 @@ ORDER COMPONENT (bon de commande)
         }
     }
 
+
+
+
+
+
+
     .order-actions{
         display: flex;
         flex-wrap: wrap;
         align-items: center;
+        justify-content: space-between;
         gap: 1rem 1.5rem;
         margin-top: 2.5rem;
-    }
-    .order-next{
-        min-width: 12.5rem;
-        border: 0;
-        font-size: 1rem;
-        font-family: $fontprimary;
-        color: $colorblue;
-        cursor: pointer;
 
-        &:hover{
-            color: $colorwhite;
+        .order-back{
+            background: none !important;
+            min-width: inherit;
+            padding: 0;
+            background: none;
+            font-size: 1rem;
+            color: $colorblue;
+            cursor: pointer;
+
+            &[hidden]{
+                display: none;
+            }
+            .back-icon{
+                transform: rotate(180deg);
+                transition: transform .3s $easeinout;
+            }
+            &:hover .back-icon{
+                transform: rotate(180deg) translateX(0.25rem);
+            }
         }
-        &:focus-visible{
-            outline: 0.125rem solid $colorblue;
-            outline-offset: 0.1875rem;
-        }
-        &[disabled]{
-            opacity: .6;
-            cursor: wait;
+        .order-next{
+            font-size: 1rem;
+            color: $colorblue;
+            cursor: pointer;
+
+            &:hover{
+                color: $colorwhite;
+            }
         }
     }
+    
+
+
+
+
     .order-status{
         flex: 1 1 100%;
 
@@ -171,37 +207,7 @@ ORDER COMPONENT (bon de commande)
         }
     }
 
-    .order-back{
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        min-height: 2.75rem;
-        padding: 0;
-        border: 0;
-        background: none;
-        font-family: $fontprimary;
-        font-size: 1rem;
-        font-weight: bold;
-        color: $colorblue;
-        cursor: pointer;
-
-        &[hidden]{
-            display: none;
-        }
-        .back-icon{
-            display: inline-block;
-            transform: rotate(180deg);
-            transition: transform .3s $easeinout;
-        }
-        &:hover .back-icon{
-            transform: rotate(180deg) translateX(0.25rem);
-        }
-        &:focus-visible{
-            outline: 0.125rem solid $colorblue;
-            outline-offset: 0.25rem;
-            border-radius: $bordersmall;
-        }
-    }
+    
 
     .order-step{
         display: block;
@@ -215,15 +221,8 @@ ORDER COMPONENT (bon de commande)
         }
     }
     .step-legend{
-        padding: 0;
         margin-bottom: 1rem;
         font-weight: bold;
-        font-size: 1.125rem;
-        color: $colorblue;
-
-        &:focus{
-            outline: none;
-        }
     }
     .step-choices{
         display: grid;
@@ -241,7 +240,6 @@ ORDER COMPONENT (bon de commande)
             grid-template-columns: repeat(auto-fill, minmax(11.25rem, 1fr));
         }
     }
-
 
     .formula-person{
         &[hidden]{
@@ -333,7 +331,7 @@ ORDER COMPONENT (bon de commande)
             }
         }
 
-        &.choice--number{
+        &.choice--small.choice--number{
             .choice-body{
                 align-items: center;
                 justify-content: center;
@@ -625,19 +623,30 @@ ORDER COMPONENT (bon de commande)
 
     .order-ticket{
         position: relative;
+        isolation: isolate; // l'illustration passe derrière le ticket, pas derrière la page
         margin-top: 2.5rem;
 
-        &:after{
+        // Oignon qui dépasse de derrière le ticket, comme posé dessous sur le plan de travail
+        &:before{
             content: '';
-            display: block;
-            height: 0.625rem;
-            background: radial-gradient(circle at 0.5rem 0, $colorwhite 0.5rem, transparent 0.53rem) repeat-x left top / 1rem 0.625rem;
+            position: absolute;
+            z-index: -1;
+            top: -2.75rem;
+            right: -0.5rem;
+            width: 4.5rem;
+            height: 5.0625rem;
+            background: url("../../../library/img/oignon.svg") no-repeat center / contain;
+            transform: rotate(14deg);
+            pointer-events: none;
         }
     }
+    // Carte à double filet gravé, comme un carton d'invitation
     .ticket-inner{
         padding: 1.75rem 1.5rem 1.5rem 1.5rem;
         background: $colorwhite;
-        border-radius: $borderstandard $borderstandard 0 0;
+        border-radius: $bordersmall;
+        outline: 0.0625rem solid rgba($colorblue, .18);
+        outline-offset: -0.625rem;
     }
     .ticket-title{
         color: $colorblue;
@@ -647,7 +656,7 @@ ORDER COMPONENT (bon de commande)
         margin: 1.25rem 0 0 0;
         padding: 1.25rem 0 0 0;
         list-style: none;
-        border-top: 0.0625rem dashed rgba($colorblue, .35);
+        border-top: 0.0625rem solid rgba($colorblue, .18);
 
         .lines-el{
             display: flex;
@@ -685,16 +694,14 @@ ORDER COMPONENT (bon de commande)
         align-items: baseline;
         justify-content: space-between;
         gap: 1rem;
-        margin-top: 1.25rem;
+        margin-top: 1.875rem;
         padding-top: 1rem;
-        border-top: 0.125rem solid $coloryellow;
+        border-top: 0.0625rem solid $colorblue;
 
         .total-label{
             font-weight: bold;
-            color: $colorblue;
         }
         .total-value{
-            color: $colorblue;
             transition: transform .3s $easeinout;
 
             &.value--bump{
@@ -703,8 +710,9 @@ ORDER COMPONENT (bon de commande)
         }
     }
     .ticket-note{
-        margin-top: 0.5rem;
-        font-size: 1rem;
+        margin-top: 0.875rem;
+        font-style: italic;
+        color: rgba($colorblue, .65);
     }
     .order-done{
         max-width: 37.5rem;
@@ -767,16 +775,49 @@ MEDIUM SCREENS
         }
         .order-steps{
             flex: 1 1 auto;
-            min-width: 0;
         }
         .order-ticket{
             flex: 0 0 21.25rem;
             position: sticky;
             top: 7.5rem;
             margin-top: 0;
+
+            &:before{
+                top: -4.25rem;
+                right: -2.75rem;
+                width: 6.75rem;
+                height: 7.625rem;
+            }
         }
         .ticket-inner{
-            padding: 2rem 1.75rem 1.75rem 1.75rem;
+            padding: 2.5rem 2.25rem 2.25rem 2.25rem;
+        }
+    }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+    .cbo-order{
+        // Assez de place pour tous les libellés, avec des filets de longueur fixe
+        .order-progress{
+            gap: 1rem;
+
+            .progress-el{
+                gap: 1rem;
+
+                & + .progress-el{
+                    flex: 0 0 auto;
+
+                    &:before{
+                        flex: 0 0 2.5rem;
+                    }
+                }
+                &:not(.el--current) .el-label{
+                    display: inline;
+                }
+            }
         }
     }
 }

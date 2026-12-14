@@ -14,21 +14,19 @@ $panel		= 1;
 
 ?>
 
-<?php if( ! $config['formulas'] ): ?>
-	<?php if( is_admin() ): ?>
-		<p class="cbo-order-empty">Ajoutez au moins une formule avec son prix pour afficher le formulaire de commande.</p>
-	<?php endif; ?>
-<?php else: ?>
-
 <section class="cbo-order" id="order" data-order>
 	<div class="order-inner cbo-container container--medium">
 
 		<div class="order-head slide-up">
 			<?php if($title): ?>
-				<h2 class="head-title cbo-title-2"><?php echo esc_html($title); ?></h2>
+				<h2 class="head-title cbo-title-2">
+					<?php echo esc_html($title); ?>
+				</h2>
 			<?php endif; ?>
 			<?php if($intro): ?>
-				<p class="head-intro cbo-chapo"><?php echo esc_html($intro); ?></p>
+				<p class="head-intro cbo-chapo"
+				><?php echo esc_html($intro); ?>
+			</p>
 			<?php endif; ?>
 		</div>
 
@@ -53,7 +51,7 @@ $panel		= 1;
 				<ol class="order-progress" aria-label="Order steps" data-order-progress hidden>
 					<?php foreach ( $steps as $i => $step ) : ?>
 						<li class="progress-el" data-order-goto="<?php echo (int) $i + 1; ?>">
-							<button class="el-button" type="button"><span class="el-num"><?php echo (int) $i + 1; ?></span><?php echo esc_html($step); ?></button>
+							<button class="el-button" type="button" aria-label="<?php echo esc_attr('Step ' . ( $i + 1 ) . ': ' . $step); ?>"><span class="el-num" aria-hidden="true"><?php echo (int) $i + 1; ?></span><span class="el-label" aria-hidden="true"><?php echo esc_html($step); ?></span></button>
 						</li>
 					<?php endforeach; ?>
 				</ol>
@@ -145,7 +143,7 @@ $panel		= 1;
 				</div>
 
 				<div class="order-actions">
-					<button class="order-back" type="button" data-order-back hidden>
+					<button class="cbo-button order-back" type="button" data-order-back hidden>
 						<i class="back-icon icon icon--arrow-next" aria-hidden="true"></i>Back
 					</button>
 					<button class="order-next cbo-button" type="submit" data-order-submit>Send my order</button>
@@ -164,7 +162,7 @@ $panel		= 1;
 
 					<div class="ticket-total">
 						<span class="total-label">Total</span>
-						<output class="total-value cbo-title-2" data-order-total aria-live="polite">—</output>
+						<output class="total-value cbo-title-3" data-order-total aria-live="polite">—</output>
 					</div>
 
 					<?php if($note): ?>
@@ -183,4 +181,3 @@ $panel		= 1;
 	</div>
 </section>
 
-<?php endif; ?>
