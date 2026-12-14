@@ -152,12 +152,16 @@ $panel		= 1;
 				</div>
 			</div>
 
-			<aside class="order-ticket slide-up" aria-labelledby="<?php echo esc_attr($uid); ?>-ticket">
+			<aside class="order-ticket" aria-labelledby="<?php echo esc_attr($uid); ?>-ticket">
 				<div class="ticket-inner">
-					<p class="ticket-title cbo-title-3" id="<?php echo esc_attr($uid); ?>-ticket">Your order</p>
+					<h3 class="ticket-title cbo-title-3" id="<?php echo esc_attr($uid); ?>-ticket">
+						Your order
+					</h3>
 
 					<ul class="ticket-lines" data-order-lines>
-						<li class="lines-el"><span class="el-label">Choose your formulas</span><span class="el-value">—</span></li>
+						<li class="lines-el">
+							<span class="el-label">Choose your formulas</span><span class="el-value">—</span>
+						</li>
 					</ul>
 
 					<div class="ticket-total">
