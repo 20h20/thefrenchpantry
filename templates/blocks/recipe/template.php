@@ -18,7 +18,7 @@ $badge_id	= wp_unique_id('recipe-badge-');
 					</defs>
 					<circle class="badge-ring" cx="60" cy="60" r="58"></circle>
 					<circle class="badge-ring" cx="60" cy="60" r="39"></circle>
-					<text>
+					<text> 
 						<textPath href="#<?php echo esc_attr($badge_id); ?>">WEEKLY MENU · WEEKLY MENU · WEEKLY MENU · </textPath>
 					</text>
 				</svg>
