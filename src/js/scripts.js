@@ -507,6 +507,453 @@ $(window).on( 'scroll', function(){
 			});
 
 
+			//////////////// COMMANDE (formulaire à étapes) ////////////////
+			// 1. Personnes + formule de chacune · 2. Plats (selon la formule) · 3. Coordonnées · 4. Récapitulatif
+			(function() {
+				var roots = document.querySelectorAll('[data-order]');
+				var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+				function price(value) {
+					value = Math.round(value * 100) / 100;
+					var parts = (value % 1 === 0 ? value.toFixed(0) : value.toFixed(2)).split('.');
+					parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+					return '$' + parts.join('.');
+				}
+
+				function el(tag, className, text) {
+					var node = document.createElement(tag);
+					if (className) node.className = className;
+					if (text !== undefined) node.textContent = text;
+					return node;
+				}
+
+				function each(list, fn) {
+					Array.prototype.forEach.call(list, fn);
+				}
+
+				Array.prototype.forEach.call(roots, function(root) {
+					var form = root.querySelector('.order-form');
+					var configInput = root.querySelector('[data-order-config]');
+					if (!form || !configInput) return;
+
+					var config;
+					try { config = JSON.parse(configInput.value); } catch (e) { return; }
+					var courses = config.courses || [];
+
+					var linesEl = root.querySelector('[data-order-lines]');
+					var totalEl = root.querySelector('[data-order-total]');
+					var statusEl = root.querySelector('[data-order-status]');
+					var submitEl = root.querySelector('[data-order-submit]');
+					var backEl = root.querySelector('[data-order-back]');
+					var doneEl = root.querySelector('[data-order-done]');
+					var progressEl = root.querySelector('[data-order-progress]');
+					var peopleEl = root.querySelector('[data-order-people]');
+					var menuEl = root.querySelector('[data-order-menu]');
+					var hintEl = root.querySelector('[data-order-menu-hint]');
+					var reviewEl = root.querySelector('[data-order-review]');
+					var panels = root.querySelectorAll('[data-order-panel]');
+					var personRows = root.querySelectorAll('[data-order-person]');
+
+					function panelIndex(selector) {
+						var panel = root.querySelector(selector);
+						return panel ? parseInt(panel.getAttribute('data-order-panel'), 10) : 0;
+					}
+					var menuStep = panelIndex('[data-order-menu-panel]');
+					var reviewStep = panels.length;
+					var detailsStep = reviewStep - 1;
+
+					var step = 1;
+					var reached = 1; // étape la plus avancée atteinte : seules celles-ci sont cliquables
+					var lastTotal = null;
+					var people = []; // [ index de formule ] par personne
+					var person = 0; // personne affichée à l'étape plats
+					var built = '';
+					var selection = []; // selection[personne][service] = index du plat
+
+					/* ---------- Étape 1 : personnes et formules ---------- */
+					function readPeople() {
+						var countInput = form.querySelector('input[name="order_people"]:checked');
+						var count = countInput ? parseInt(countInput.value, 10) : 1;
+						people = [];
+
+						each(personRows, function(row) {
+							var p = parseInt(row.getAttribute('data-order-person'), 10);
+							var active = p < count;
+							row.hidden = !active;
+							each(row.querySelectorAll('input'), function(input) {
+								input.disabled = !active;
+							});
+							if (active) {
+								var checked = row.querySelector('input:checked');
+								people.push(checked ? parseInt(checked.value, 10) : 0);
+							}
+						});
+					}
+
+					function formulaOf(p) {
+						return config.formulas[people[p]];
+					}
+
+					/* ---------- Étape 2 : plats ---------- */
+					function choose(p, c) {
+						if (!selection[p]) selection[p] = [];
+						if (selection[p][c] === undefined) selection[p][c] = 0;
+						return selection[p][c];
+					}
+
+					function personLabel(p) {
+						return people.length > 1 ? 'Person ' + (p + 1) : 'Your meal';
+					}
+
+					function buildMenu() {
+						if (!menuEl) return;
+						var key = people.join(',');
+						if (key === built) return;
+						built = key;
+						if (person >= people.length) person = 0;
+
+						peopleEl.innerHTML = '';
+						menuEl.innerHTML = '';
+						peopleEl.hidden = people.length < 2;
+
+						people.forEach(function(f, p) {
+							var formula = config.formulas[f];
+
+							var tab = el('button', 'people-el', personLabel(p));
+							tab.type = 'button';
+							tab.setAttribute('data-person', p);
+							peopleEl.appendChild(tab);
+
+							var box = el('div', 'menu-person');
+							box.setAttribute('data-person', p);
+							box.appendChild(el('p', 'person-formula', formula.name));
+
+							if (p > 0) {
+								var copy = el('button', 'menu-copy', 'Same choices as Person 1');
+								copy.type = 'button';
+								copy.setAttribute('data-copy', p);
+								box.appendChild(copy);
+							}
+
+							// Seuls les services inclus dans la formule de la personne
+							formula.courses.forEach(function(c) {
+								var course = courses[c];
+								var group = el('div', 'menu-course');
+								group.setAttribute('role', 'radiogroup');
+								group.setAttribute('aria-label', course.name + ', ' + personLabel(p));
+								group.appendChild(el('p', 'course-name', course.name));
+
+								var dishes = el('div', 'course-dishes');
+								var current = choose(p, c);
+								course.dishes.forEach(function(dish, i) {
+									var label = el('label', 'choice choice--dish');
+									var input = el('input', 'choice-input');
+									input.type = 'radio';
+									input.name = 'order_menu[' + p + '][' + c + ']';
+									input.value = i;
+									input.checked = i === current;
+									var body = el('span', 'choice-body');
+									body.appendChild(el('span', 'choice-name', dish.name));
+									if (dish.desc) body.appendChild(el('span', 'choice-desc', dish.desc));
+									label.appendChild(input);
+									label.appendChild(body);
+									dishes.appendChild(label);
+								});
+								group.appendChild(dishes);
+								box.appendChild(group);
+							});
+							menuEl.appendChild(box);
+						});
+						showPerson(person, false);
+					}
+
+					function showPerson(p, moveFocus) {
+						person = p;
+						each(menuEl.querySelectorAll('.menu-person'), function(box) {
+							box.hidden = parseInt(box.getAttribute('data-person'), 10) !== p;
+						});
+						each(peopleEl.querySelectorAll('.people-el'), function(tab) {
+							var active = parseInt(tab.getAttribute('data-person'), 10) === p;
+							tab.classList.toggle('el--active', active);
+							tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+						});
+						if (hintEl) {
+							hintEl.textContent = people.length > 1
+								? 'Person ' + (p + 1) + ' of ' + people.length + ': pick one dish per course.'
+								: 'Pick one dish per course.';
+						}
+						updateButton();
+						if (moveFocus) {
+							var first = menuEl.querySelector('.menu-person:not([hidden]) input:checked');
+							if (first) first.focus({ preventScroll: true });
+						}
+					}
+
+					// Recopie les choix de la personne 1 sur les services communs aux deux formules
+					function copyFirst(p) {
+						formulaOf(p).courses.forEach(function(c) {
+							if (formulaOf(0).courses.indexOf(c) === -1) return;
+							choose(p, c);
+							selection[p][c] = choose(0, c);
+						});
+						each(menuEl.querySelectorAll('.menu-person[data-person="' + p + '"] input'), function(input) {
+							var m = input.name.match(/\[(\d+)\]\[(\d+)\]/);
+							input.checked = selection[p][m[2]] === parseInt(input.value, 10);
+						});
+					}
+
+					/* ---------- Ticket ---------- */
+					function line(label, value) {
+						var li = el('li', 'lines-el');
+						li.appendChild(el('span', 'el-label', label));
+						li.appendChild(el('span', 'el-value', value));
+						return li;
+					}
+
+					function total() {
+						return people.reduce(function(sum, f) { return sum + config.formulas[f].price; }, 0);
+					}
+
+					function ticket() {
+						// Une ligne par formule : « 2 × Starter + Main ... $100 »
+						var counts = {};
+						people.forEach(function(f) { counts[f] = (counts[f] || 0) + 1; });
+
+						linesEl.innerHTML = '';
+						config.formulas.forEach(function(formula, f) {
+							if (!counts[f]) return;
+							linesEl.appendChild(line(counts[f] + ' × ' + formula.name, price(counts[f] * formula.price)));
+						});
+
+						var value = price(total());
+						if (value !== lastTotal) {
+							totalEl.textContent = value;
+							if (lastTotal !== null && !reduceMotion) {
+								totalEl.classList.add('value--bump');
+								setTimeout(function() { totalEl.classList.remove('value--bump'); }, 300);
+							}
+							lastTotal = value;
+						}
+					}
+
+					/* ---------- Étape 4 : récapitulatif ---------- */
+					function reviewSection(title, target) {
+						var section = el('div', 'review-section');
+						var head = el('div', 'section-head');
+						head.appendChild(el('p', 'section-title', title));
+						var edit = el('button', 'section-edit', 'Edit');
+						edit.type = 'button';
+						edit.setAttribute('data-goto', target);
+						edit.setAttribute('aria-label', 'Edit ' + title.toLowerCase());
+						head.appendChild(edit);
+						section.appendChild(head);
+						reviewEl.appendChild(section);
+						return section;
+					}
+
+					function review() {
+						if (!reviewEl) return;
+						reviewEl.innerHTML = '';
+
+						var meals = reviewSection('Your meals', menuStep || 1);
+						var list = el('ul', 'review-people');
+						people.forEach(function(f, p) {
+							var formula = config.formulas[f];
+							var li = el('li', 'people-el');
+							var head = el('p', 'el-head');
+							head.appendChild(el('span', 'el-name', personLabel(p) + ' · ' + formula.name));
+							head.appendChild(el('span', 'el-price', price(formula.price)));
+							li.appendChild(head);
+							if (courses.length) {
+								var dishes = el('ul', 'el-dishes');
+								formula.courses.forEach(function(c) {
+									var dish = el('li', 'dish');
+									dish.appendChild(el('span', 'dish-course', courses[c].name));
+									dish.appendChild(el('span', 'dish-name', courses[c].dishes[choose(p, c)].name));
+									dishes.appendChild(dish);
+								});
+								li.appendChild(dishes);
+							}
+							list.appendChild(li);
+						});
+						meals.appendChild(list);
+
+						var details = reviewSection('Your details', detailsStep);
+						var fields = el('dl', 'review-details');
+						[['Name', 'order_name'], ['Email', 'order_email'], ['Phone', 'order_phone'], ['Notes', 'order_notes']].forEach(function(row) {
+							var value = form.elements[row[1]].value.trim();
+							if (!value) return;
+							fields.appendChild(el('dt', 'details-label', row[0]));
+							fields.appendChild(el('dd', 'details-value', value));
+						});
+						details.appendChild(fields);
+
+						var sum = el('p', 'review-total');
+						sum.appendChild(el('span', 'total-label', 'Total'));
+						sum.appendChild(el('span', 'total-value cbo-title-3', price(total())));
+						reviewEl.appendChild(sum);
+					}
+
+					/* ---------- Étapes ---------- */
+					function update() {
+						readPeople();
+						buildMenu();
+						ticket();
+					}
+
+					function updateButton() {
+						if (step === menuStep && person < people.length - 1) {
+							submitEl.textContent = 'Next: Person ' + (person + 2);
+						} else if (step === detailsStep) {
+							submitEl.textContent = 'Review my order';
+						} else if (step < reviewStep) {
+							submitEl.textContent = 'Continue';
+						} else {
+							submitEl.textContent = 'Send my order';
+						}
+					}
+
+					// Sans JS, les étapes restent affichées les unes sous les autres et le formulaire s'envoie normalement
+					function goTo(target, moveFocus) {
+						step = target;
+						reached = Math.max(reached, step);
+						root.classList.add('order--stepped');
+						progressEl.hidden = false;
+						backEl.hidden = step === 1;
+
+						if (step === reviewStep) review();
+						each(panels, function(panel) {
+							panel.hidden = parseInt(panel.getAttribute('data-order-panel'), 10) !== step;
+						});
+						each(progressEl.querySelectorAll('[data-order-goto]'), function(li) {
+							var n = parseInt(li.getAttribute('data-order-goto'), 10);
+							var button = li.querySelector('button');
+							button.disabled = n > reached;
+							li.classList.toggle('el--current', n === step);
+							li.classList.toggle('el--done', n < step);
+							if (n === step) {
+								button.setAttribute('aria-current', 'step');
+							} else {
+								button.removeAttribute('aria-current');
+							}
+						});
+						updateButton();
+						setStatus('', false);
+
+						if (moveFocus) scrollToForm();
+					}
+
+					function scrollToForm() {
+						var heading = root.querySelector('[data-order-panel="' + step + '"] .step-legend');
+						if (form.getBoundingClientRect().top < 0) {
+							form.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+						}
+						if (heading) heading.focus({ preventScroll: true });
+					}
+
+					function setStatus(message, isError) {
+						statusEl.textContent = message;
+						statusEl.classList.toggle('status--error', !!isError);
+					}
+
+					function validate() {
+						var firstInvalid = null;
+						each(form.querySelectorAll('input[required], textarea[required]'), function(field) {
+							var valid = field.checkValidity();
+							field.setAttribute('aria-invalid', valid ? 'false' : 'true');
+							if (!valid && !firstInvalid) firstInvalid = field;
+						});
+						return firstInvalid;
+					}
+
+					function send() {
+						submitEl.disabled = true;
+						setStatus('Sending your order…', false);
+
+						fetch(form.getAttribute('data-ajax'), { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
+							.then(function(response) { return response.json(); })
+							.then(function(json) {
+								if (json && json.success) {
+									form.hidden = true;
+									doneEl.hidden = false;
+									doneEl.focus();
+									doneEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+								} else {
+									setStatus((json && json.data && json.data.message) || 'Your order could not be sent. Please try again.', true);
+									submitEl.disabled = false;
+								}
+							})
+							.catch(function() {
+								setStatus('Your order could not be sent. Please check your connection and try again.', true);
+								submitEl.disabled = false;
+							});
+					}
+
+					/* ---------- Événements ---------- */
+					form.addEventListener('change', function(e) {
+						var m = e.target.name && e.target.name.match(/^order_menu\[(\d+)\]\[(\d+)\]$/);
+						if (m) {
+							choose(m[1], m[2]);
+							selection[m[1]][m[2]] = parseInt(e.target.value, 10);
+						} else {
+							update();
+						}
+					});
+					form.addEventListener('input', function(e) {
+						if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) {
+							e.target.setAttribute('aria-invalid', 'false');
+						}
+					});
+
+					form.addEventListener('submit', function(e) {
+						e.preventDefault();
+						if (step === menuStep && person < people.length - 1) {
+							showPerson(person + 1, false);
+							scrollToForm();
+						} else if (step === detailsStep) {
+							var invalid = validate();
+							if (invalid) {
+								setStatus('Please fill in the highlighted fields.', true);
+								invalid.focus();
+								return;
+							}
+							goTo(reviewStep, true);
+						} else if (step < reviewStep) {
+							goTo(step + 1, true);
+						} else {
+							send();
+						}
+					});
+
+					backEl.addEventListener('click', function() { goTo(step - 1, true); });
+					each(progressEl.querySelectorAll('[data-order-goto]'), function(li) {
+						li.querySelector('button').addEventListener('click', function() {
+							goTo(parseInt(li.getAttribute('data-order-goto'), 10), true);
+						});
+					});
+					if (reviewEl) {
+						reviewEl.addEventListener('click', function(e) {
+							var edit = e.target.closest('[data-goto]');
+							if (edit) goTo(parseInt(edit.getAttribute('data-goto'), 10), true);
+						});
+					}
+					if (menuEl) {
+						peopleEl.addEventListener('click', function(e) {
+							var tab = e.target.closest('.people-el');
+							if (tab) showPerson(parseInt(tab.getAttribute('data-person'), 10), true);
+						});
+						menuEl.addEventListener('click', function(e) {
+							var copy = e.target.closest('[data-copy]');
+							if (copy) copyFirst(parseInt(copy.getAttribute('data-copy'), 10));
+						});
+					}
+
+					update();
+					goTo(1, false);
+				});
+			})();
+
+
 			//////////////// FAQ (page complète) ////////////////
 			(function() {
 				var roots = document.querySelectorAll('[data-faq]');

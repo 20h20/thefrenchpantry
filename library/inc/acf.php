@@ -10,6 +10,7 @@
 	require get_template_directory() . '/templates/blocks/herosimple/block.php';
 	require get_template_directory() . '/templates/blocks/herovideo/block.php';
 	require get_template_directory() . '/templates/blocks/instagram/block.php';
+	require get_template_directory() . '/templates/blocks/order/block.php';
 	require get_template_directory() . '/templates/blocks/picturefull/block.php';
 	require get_template_directory() . '/templates/blocks/recipe/block.php';
 	require get_template_directory() . '/templates/blocks/testimonials/block.php';
@@ -29,6 +30,7 @@
 			'acf/herosimple',
 			'acf/herovideo',
 			'acf/instagram',
+			'acf/order',
 			'acf/picturefull',
 			'acf/recipe',
 			'acf/testimonials',
